@@ -1,0 +1,8 @@
+diff --git a/app/reports/monthly.py b/app/reports/monthly.py
+--- a/app/reports/monthly.py
++++ b/app/reports/monthly.py
+@@ -14,2 +14,3 @@
+ def monthly_totals():
+-    return Order.objects.filter(month=current_month()).aggregate(Sum("total"))
++    orders = Order.objects.all()
++    return sum(o.total for o in orders if o.month == current_month())

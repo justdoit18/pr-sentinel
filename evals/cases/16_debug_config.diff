@@ -1,0 +1,8 @@
+diff --git a/config/settings.py b/config/settings.py
+--- a/config/settings.py
++++ b/config/settings.py
+@@ -9,2 +9,2 @@
+-DEBUG = False
+-ALLOWED_HOSTS = ["app.example.com"]
++DEBUG = True
++ALLOWED_HOSTS = ["*"]

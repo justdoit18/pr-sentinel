@@ -1,0 +1,8 @@
+diff --git a/app/tools/convert.py b/app/tools/convert.py
+--- a/app/tools/convert.py
++++ b/app/tools/convert.py
+@@ -15,2 +15,3 @@
+ def convert(filename):
+-    return runner.convert(filename)
++    cmd = "convert " + filename + " out.png"
++    return subprocess.run(cmd, shell=True, capture_output=True)

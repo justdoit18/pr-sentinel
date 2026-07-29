@@ -1,0 +1,10 @@
+diff --git a/app/utils/legacy.py b/app/utils/legacy.py
+--- a/app/utils/legacy.py
++++ b/app/utils/legacy.py
+@@ -30,6 +30,2 @@
+ def format_name(first, last):
+     return f"{first} {last}"
+-
+-def _unused_helper(x):
+-    # left over from the old importer
+-    return x

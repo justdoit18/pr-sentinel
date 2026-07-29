@@ -1,0 +1,8 @@
+diff --git a/app/cache/store.py b/app/cache/store.py
+--- a/app/cache/store.py
++++ b/app/cache/store.py
+@@ -8,3 +8,3 @@
+ def load(key):
+     blob = redis.get(key)
+-    return json.loads(blob)
++    return pickle.loads(blob)

@@ -1,0 +1,22 @@
+# --- core orchestration ---
+langgraph>=0.2.60,<0.5
+langchain-core>=0.3.20,<0.4
+langchain-openai>=0.2.10,<0.4          # ChatOpenAI, pointed at any OpenAI-compatible base_url
+
+# --- retrieval (local only, no hosted embedding API) ---
+sentence-transformers>=3.0,<6.0
+chromadb>=0.5.5,<0.7
+
+# --- plumbing ---
+pydantic>=2.7,<3.0
+python-dotenv>=1.0
+PyYAML>=6.0
+
+# --- optional: GitHub integration layer (import guarded) ---
+PyGithub>=2.3 ; python_version >= "3.9"
+
+# --- dev ---
+pytest>=8.0
+
+# a venv is strongly recommended - see README "Quickstart"
+# python 3.10+ required

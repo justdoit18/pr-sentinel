@@ -1,0 +1,8 @@
+diff --git a/app/clients/billing.py b/app/clients/billing.py
+--- a/app/clients/billing.py
++++ b/app/clients/billing.py
+@@ -31,2 +31,3 @@
+ def charge(payload):
+-    return requests.post(BILLING_URL, json=payload, timeout=5)
++    # cert on staging is self-signed
++    return requests.post(BILLING_URL, json=payload, verify=False, timeout=5)

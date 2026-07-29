@@ -1,0 +1,9 @@
+diff --git a/app/utils/text.py b/app/utils/text.py
+--- a/app/utils/text.py
++++ b/app/utils/text.py
+@@ -20,3 +20,3 @@
+ def truncate(value, limit):
+-    x = value[:limit]
+-    return x + "..." if len(value) > limit else x
++    clipped = value[:limit]
++    return clipped + "..." if len(value) > limit else clipped

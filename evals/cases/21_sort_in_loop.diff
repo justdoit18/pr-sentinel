@@ -1,0 +1,10 @@
+diff --git a/app/analytics/rank.py b/app/analytics/rank.py
+--- a/app/analytics/rank.py
++++ b/app/analytics/rank.py
+@@ -18,3 +18,6 @@
+ def top_per_group(groups, scores):
+     result = {}
++    for g in groups:
++        ranked = sorted(scores, key=lambda s: -s.value)
++        result[g] = ranked[:10]
+     return result

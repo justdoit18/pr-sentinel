@@ -1,0 +1,8 @@
+diff --git a/requirements.txt b/requirements.txt
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -3,3 +3,3 @@
+ pydantic>=2.7
+-rich==13.5.0
++rich==13.7.1
+ click>=8.1

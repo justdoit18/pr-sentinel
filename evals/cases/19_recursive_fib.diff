@@ -1,0 +1,12 @@
+diff --git a/app/analytics/series.py b/app/analytics/series.py
+--- a/app/analytics/series.py
++++ b/app/analytics/series.py
+@@ -12,2 +12,7 @@
+ def projection(n):
+-    return _cached_fib(n)
++    return fib(n)
++
++def fib(n):
++    if n < 2:
++        return n
++    return fib(n - 1) + fib(n - 2)

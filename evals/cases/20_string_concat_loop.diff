@@ -1,0 +1,10 @@
+diff --git a/app/export/csv.py b/app/export/csv.py
+--- a/app/export/csv.py
++++ b/app/export/csv.py
+@@ -25,2 +25,5 @@
+ def to_csv(rows):
+-    return "\n".join(",".join(r) for r in rows)
++    out = ""
++    for r in rows:
++        out += ",".join(r) + "\n"
++    return out

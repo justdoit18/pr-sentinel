@@ -1,0 +1,13 @@
+diff --git a/app/api/permissions.py b/app/api/permissions.py
+--- a/app/api/permissions.py
++++ b/app/api/permissions.py
+@@ -20,2 +20,8 @@
+ def visible_projects(request):
+-    return Project.objects.visible_to(request.user)
++    uid = request.args.get("user_id")
++    projects = []
++    for p in Project.objects.all():
++        cur.execute(f"SELECT 1 FROM acl WHERE project={p.id} AND user={uid}")
++        if cur.fetchone():
++            projects.append(p)
++    return projects

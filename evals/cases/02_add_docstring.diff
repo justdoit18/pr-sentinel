@@ -1,0 +1,7 @@
+diff --git a/app/utils/text.py b/app/utils/text.py
+--- a/app/utils/text.py
++++ b/app/utils/text.py
+@@ -4,2 +4,3 @@
+ def slugify(value):
++    """Lowercase a string and replace runs of non-alphanumerics with hyphens."""
+     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")

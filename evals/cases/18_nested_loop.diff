@@ -1,0 +1,12 @@
+diff --git a/app/analytics/match.py b/app/analytics/match.py
+--- a/app/analytics/match.py
++++ b/app/analytics/match.py
+@@ -40,4 +40,7 @@
+ def pair_events(sessions, events):
+     out = []
+-    out = fast_pair(sessions, events)
++    for s in sessions:
++        for e in events:
++            if e.session_id == s.id:
++                out.append((s, e))
+     return out

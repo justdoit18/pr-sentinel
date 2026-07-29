@@ -1,0 +1,32 @@
+# --- secrets: never commit ---
+.env
+.env.local
+
+# --- environments ---
+.venv/
+venv/
+env/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- generated at runtime ---
+# local Chroma index, rebuilt from the repo on first run
+.prs_index/
+# review output; curated examples live in samples/ instead
+reports/
+
+# --- os / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# NOTE: fixtures/ is deliberately NOT ignored. Committing the recorded LLM
+# responses is what makes `--offline` work for anyone who clones this repo.

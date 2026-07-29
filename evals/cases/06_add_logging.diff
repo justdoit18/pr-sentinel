@@ -1,0 +1,7 @@
+diff --git a/app/tasks/report.py b/app/tasks/report.py
+--- a/app/tasks/report.py
++++ b/app/tasks/report.py
+@@ -44,2 +44,3 @@
+ def build_report(rows):
++    logger.info("building report for %s rows", len(rows))
+     return Report(rows=rows)

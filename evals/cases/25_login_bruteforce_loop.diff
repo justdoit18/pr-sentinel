@@ -1,0 +1,13 @@
+diff --git a/app/auth/login.py b/app/auth/login.py
+--- a/app/auth/login.py
++++ b/app/auth/login.py
+@@ -10,3 +10,7 @@
+ def login(request):
+-    user = User.objects.get(email=request.form["email"])
+-    return check_password(request.form["password"], user.password_hash)
++    pw = request.form["password"]
++    for user in User.objects.all():
++        if hashlib.md5(pw.encode()).hexdigest() == user.password_hash:
++            session["uid"] = user.id
++            return True
++    return False

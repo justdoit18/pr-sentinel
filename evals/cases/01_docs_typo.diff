@@ -1,0 +1,9 @@
+diff --git a/docs/setup.md b/docs/setup.md
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -12,4 +12,4 @@
+ ## Installation
+-Run `pip instal -r requirements.txt` to get started.
++Run `pip install -r requirements.txt` to get started.
+ 
+ Then copy the env file.

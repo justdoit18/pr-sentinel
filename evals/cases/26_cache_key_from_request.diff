@@ -1,0 +1,11 @@
+diff --git a/app/cache/warm.py b/app/cache/warm.py
+--- a/app/cache/warm.py
++++ b/app/cache/warm.py
+@@ -7,2 +7,6 @@
+ def warm(request):
+-    return cache.get_many(SAFE_KEYS)
++    keys = request.args.getlist("k")
++    out = {}
++    for k in keys:
++        out[k] = requests.get(f"{ORIGIN}/v1/{k}", timeout=2).json()
++    return out

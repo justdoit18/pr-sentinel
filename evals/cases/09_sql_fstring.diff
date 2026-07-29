@@ -1,0 +1,10 @@
+diff --git a/app/api/users.py b/app/api/users.py
+--- a/app/api/users.py
++++ b/app/api/users.py
+@@ -22,2 +22,5 @@
+ def get_user(request):
+-    return db.get_user(request.args["id"])
++    uid = request.args.get("id")
++    cur = conn.cursor()
++    cur.execute(f"SELECT * FROM users WHERE id = {uid}")
++    return cur.fetchone()

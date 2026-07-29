@@ -1,0 +1,10 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -18,5 +18,5 @@
+ app.add_middleware(
+     CORSMiddleware,
+-    allow_origins=["https://app.example.com"],
++    allow_origins=["*"],
+     allow_credentials=True,
+ )

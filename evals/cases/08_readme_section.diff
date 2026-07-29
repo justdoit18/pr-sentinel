@@ -1,0 +1,8 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -60,1 +60,4 @@
+ ## Contributing
++
++### Commit messages
++Use conventional commits: `feat:`, `fix:`, `chore:`.

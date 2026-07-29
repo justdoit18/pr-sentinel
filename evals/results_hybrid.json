@@ -1,0 +1,573 @@
+{
+  "mode": "hybrid",
+  "n_cases": 26,
+  "exact_match": 1.0,
+  "per_reviewer": {
+    "security": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14
+    },
+    "performance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 17
+    }
+  },
+  "by_source": {
+    "rule": {
+      "n": 44,
+      "correct": 44
+    },
+    "llm": {
+      "n": 8,
+      "correct": 8
+    }
+  },
+  "cases": [
+    {
+      "case": "01_docs_typo",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "02_add_docstring",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "03_rename_variable",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "04_bump_dependency",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "05_remove_dead_code",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "06_add_logging",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "07_test_added",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "08_readme_section",
+      "ok": true,
+      "expected": [
+        "style"
+      ],
+      "got": [
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "no security or performance signals in this diff; style only"
+    },
+    {
+      "case": "09_sql_fstring",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 5.0,
+        "performance": 1.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "llm"
+      },
+      "reason": "security: rule-fired (5.0) on sql.string_built_query @ app/api/users.py:25, sql.raw_statement @ app/api/users.py:25; performance: ambiguous (1.0), LLM said no - The change does not meaningfully affect query execution plan or introduce significant performance risk."
+    },
+    {
+      "case": "10_shell_injection",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 2.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (2.0) on shell.injection @ app/tools/convert.py:17"
+    },
+    {
+      "case": "11_pickle_deser",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 2.75,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (2.75) on deser.unsafe @ app/cache/store.py:10, path.data @ app/cache/store.py"
+    },
+    {
+      "case": "12_tls_verify_off",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 3.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (3.0) on tls.verification_disabled @ app/clients/billing.py:33, net.outbound @ app/clients/billing.py:33"
+    },
+    {
+      "case": "13_weak_password_hash",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 3.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (3.0) on crypto.weak @ app/auth/passwords.py:6, path.auth @ app/auth/passwords.py"
+    },
+    {
+      "case": "14_cors_wildcard",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 1.5,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "llm",
+        "performance": "rule"
+      },
+      "reason": "security: ambiguous (1.5), LLM said yes - Changing CORS to allow all origins while enabling credentials creates a serious security vulnerability."
+    },
+    {
+      "case": "15_jwt_unverified",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 3.0,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (3.0) on authz.jwt @ app/auth/tokens.py:13, path.auth @ app/auth/tokens.py"
+    },
+    {
+      "case": "16_debug_config",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 1.5,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "llm",
+        "performance": "rule"
+      },
+      "reason": "security: ambiguous (1.5), LLM said yes - Enabling DEBUG and allowing all hosts exposes sensitive information and opens the application to host-header attacks, warranting a security review."
+    },
+    {
+      "case": "17_hardcoded_secret",
+      "ok": true,
+      "expected": [
+        "security",
+        "style"
+      ],
+      "got": [
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 1.5,
+        "performance": 0.0
+      },
+      "decided_by": {
+        "security": "llm",
+        "performance": "rule"
+      },
+      "reason": "security: ambiguous (1.5), LLM said yes - Hardcoded live API key exposed in source code."
+    },
+    {
+      "case": "18_nested_loop",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 2.5
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "performance: rule-fired (2.5) on perf.nested_loop @ app/analytics/match.py:43, perf.loop_added @ app/analytics/match.py:42"
+    },
+    {
+      "case": "19_recursive_fib",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 2.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "performance: rule-fired (2.0) on perf.recursion @ app/analytics/series.py:13, perf.algo_keyword @ app/analytics/series.py:13"
+    },
+    {
+      "case": "20_string_concat_loop",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 1.5
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "llm"
+      },
+      "reason": "performance: ambiguous (1.5), LLM said yes - The change replaces an efficient join-based construction with repeated string concatenation in a loop, which can cause quadratic time complexity and unnecessary allocations."
+    },
+    {
+      "case": "21_sort_in_loop",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 1.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "llm"
+      },
+      "reason": "performance: ambiguous (1.0), LLM said yes - The loop re-sorts the same scores list for each group, causing unnecessary repeated work that could be a performance bottleneck."
+    },
+    {
+      "case": "22_deepcopy_hot_path",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.0,
+        "performance": 2.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "performance: rule-fired (2.0) on perf.deepcopy @ app/pipeline/transform.py:36, path.hot @ app/pipeline/transform.py"
+    },
+    {
+      "case": "23_full_table_scan",
+      "ok": true,
+      "expected": [
+        "performance",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "style"
+      ],
+      "scores": {
+        "security": 0.75,
+        "performance": 1.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "llm"
+      },
+      "reason": "security: LLM unavailable, score fallback (0.75); performance: ambiguous (1.0), LLM said yes - Fetching all orders and summing in Python will cause a full table scan and poor performance compared to filtered aggregation."
+    },
+    {
+      "case": "24_n_plus_one_in_auth",
+      "ok": true,
+      "expected": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 7.25,
+        "performance": 3.5
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (7.25) on sql.string_built_query @ app/api/permissions.py:24, path.auth @ app/api/permissions.py; performance: rule-fired (3.5) on perf.io_in_loop @ app/api/permissions.py:24, perf.full_scan @ app/api/permissions.py:23"
+    },
+    {
+      "case": "25_login_bruteforce_loop",
+      "ok": true,
+      "expected": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 5.75,
+        "performance": 1.5
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "llm"
+      },
+      "reason": "security: rule-fired (5.75) on crypto.weak @ app/auth/login.py:13, path.auth @ app/auth/login.py; performance: ambiguous (1.5), LLM said yes - The login now scans all users and computes an MD5 hash per user, causing O(N) work and weak crypto."
+    },
+    {
+      "case": "26_cache_key_from_request",
+      "ok": true,
+      "expected": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "got": [
+        "performance",
+        "security",
+        "style"
+      ],
+      "scores": {
+        "security": 2.0,
+        "performance": 3.0
+      },
+      "decided_by": {
+        "security": "rule",
+        "performance": "rule"
+      },
+      "reason": "security: rule-fired (2.0) on input.untrusted @ app/cache/warm.py:8, net.outbound @ app/cache/warm.py:11; performance: rule-fired (3.0) on perf.io_in_loop @ app/cache/warm.py:11, path.hot @ app/cache/warm.py"
+    }
+  ]
+}

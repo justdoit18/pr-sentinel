@@ -1,0 +1,6 @@
+diff --git a/tests/test_text.py b/tests/test_text.py
+--- a/tests/test_text.py
++++ b/tests/test_text.py
+@@ -1,0 +1,2 @@
++def test_slugify_strips_punctuation():
++    assert slugify("Hello, World!") == "hello-world"

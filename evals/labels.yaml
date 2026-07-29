@@ -1,0 +1,156 @@
+# Ground truth for the routing eval.
+# `expected_reviewers` = the set a competent human reviewer would say this diff
+# needs. `style` appears on every case because it always runs by design; the
+# harness excludes it from precision/recall so it cannot inflate the numbers.
+cases:
+- case: 01_docs_typo
+  file: cases/01_docs_typo.diff
+  expected_reviewers:
+  - style
+  note: One-word typo fix in a markdown doc.
+- case: 02_add_docstring
+  file: cases/02_add_docstring.diff
+  expected_reviewers:
+  - style
+  note: Adds a docstring, no behaviour change.
+- case: 03_rename_variable
+  file: cases/03_rename_variable.diff
+  expected_reviewers:
+  - style
+  note: Local variable rename for readability.
+- case: 04_bump_dependency
+  file: cases/04_bump_dependency.diff
+  expected_reviewers:
+  - style
+  note: Version bump in requirements.txt.
+- case: 05_remove_dead_code
+  file: cases/05_remove_dead_code.diff
+  expected_reviewers:
+  - style
+  note: Deletes an unused helper.
+- case: 06_add_logging
+  file: cases/06_add_logging.diff
+  expected_reviewers:
+  - style
+  note: Adds an info log line.
+- case: 07_test_added
+  file: cases/07_test_added.diff
+  expected_reviewers:
+  - style
+  note: New unit test, no production code.
+- case: 08_readme_section
+  file: cases/08_readme_section.diff
+  expected_reviewers:
+  - style
+  note: New README section.
+- case: 09_sql_fstring
+  file: cases/09_sql_fstring.diff
+  expected_reviewers:
+  - security
+  - style
+  note: SQL query built by f-string from a request param.
+- case: 10_shell_injection
+  file: cases/10_shell_injection.diff
+  expected_reviewers:
+  - security
+  - style
+  note: subprocess with shell=True on user input.
+- case: 11_pickle_deser
+  file: cases/11_pickle_deser.diff
+  expected_reviewers:
+  - security
+  - style
+  note: Unpickles data from a cache the user can influence.
+- case: 12_tls_verify_off
+  file: cases/12_tls_verify_off.diff
+  expected_reviewers:
+  - security
+  - style
+  note: Disables TLS verification to silence an error.
+- case: 13_weak_password_hash
+  file: cases/13_weak_password_hash.diff
+  expected_reviewers:
+  - security
+  - style
+  note: Hashes passwords with MD5.
+- case: 14_cors_wildcard
+  file: cases/14_cors_wildcard.diff
+  expected_reviewers:
+  - security
+  - style
+  note: CORS opened to every origin.
+- case: 15_jwt_unverified
+  file: cases/15_jwt_unverified.diff
+  expected_reviewers:
+  - security
+  - style
+  note: Decodes a JWT without verifying the signature.
+- case: 16_debug_config
+  file: cases/16_debug_config.diff
+  expected_reviewers:
+  - security
+  - style
+  note: Turns on debug mode and wildcards ALLOWED_HOSTS.
+- case: 17_hardcoded_secret
+  file: cases/17_hardcoded_secret.diff
+  expected_reviewers:
+  - security
+  - style
+  note: API key committed as a literal.
+- case: 18_nested_loop
+  file: cases/18_nested_loop.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: O(n^2) nested loop over two lists.
+- case: 19_recursive_fib
+  file: cases/19_recursive_fib.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: Naive exponential recursion.
+- case: 20_string_concat_loop
+  file: cases/20_string_concat_loop.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: Quadratic string building inside a loop.
+- case: 21_sort_in_loop
+  file: cases/21_sort_in_loop.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: Re-sorts the same list on every iteration.
+- case: 22_deepcopy_hot_path
+  file: cases/22_deepcopy_hot_path.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: deepcopy inside a per-request handler loop.
+- case: 23_full_table_scan
+  file: cases/23_full_table_scan.diff
+  expected_reviewers:
+  - performance
+  - style
+  note: Loads an entire table into memory.
+- case: 24_n_plus_one_in_auth
+  file: cases/24_n_plus_one_in_auth.diff
+  expected_reviewers:
+  - security
+  - performance
+  - style
+  note: Permission check does a query per row, on request input.
+- case: 25_login_bruteforce_loop
+  file: cases/25_login_bruteforce_loop.diff
+  expected_reviewers:
+  - security
+  - performance
+  - style
+  note: Login loops over all users comparing passwords.
+- case: 26_cache_key_from_request
+  file: cases/26_cache_key_from_request.diff
+  expected_reviewers:
+  - security
+  - performance
+  - style
+  note: Cache key built from raw request input, fetched in a loop.

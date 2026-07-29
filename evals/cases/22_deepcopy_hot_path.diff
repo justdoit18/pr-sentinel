@@ -1,0 +1,11 @@
+diff --git a/app/pipeline/transform.py b/app/pipeline/transform.py
+--- a/app/pipeline/transform.py
++++ b/app/pipeline/transform.py
+@@ -33,3 +33,7 @@
+ def apply_all(records, template):
+     out = []
++    for r in records:
++        base = copy.deepcopy(template)
++        base.update(r)
++        out.append(base)
+     return out
